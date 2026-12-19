@@ -1,78 +1,94 @@
 # VoteSphere
 
-A MERN-based online voting platform for colleges, clubs, teams, and other organisations.
+VoteSphere is a MERN-based online voting application for a college, club, team, or other organisation.
 
-> **Scope:** VoteSphere is an educational and organisational election application. It is not certified or designed for government or public elections.
+> **Project scope:** This is a learning and demonstration project for small organisational elections. It is not certified or suitable for government or public elections.
 
 ## Problem statement
 
-Small organisations often manage elections using paper ballots, spreadsheets, or informal online polls. These approaches can make voter eligibility, duplicate-vote prevention, vote counting, and result communication difficult to manage consistently.
+Small organisations may rely on paper ballots, spreadsheets, or informal polls to run internal elections. These approaches can make it difficult to control who is allowed to vote, prevent repeat submissions, count votes consistently, and publish results.
 
-VoteSphere provides a centralised web application where administrators manage candidates and voters, authenticated voters cast a ballot, and results are calculated automatically. The backend enforces access rules and validates voting requests rather than relying only on frontend controls.
+VoteSphere provides one centralised application for a single organisational election: an administrator manages candidate records, registered voters sign in using an organisation-issued Voter ID, each voter can submit one ballot, and the application calculates aggregate results.
 
-## Planned core features
+The backend is responsible for authentication, role checks, validation, and vote recording. The frontend is not treated as a security boundary.
 
-- Voter registration and login using JWT authentication.
-- Role-based access for administrators and voters.
-- Admin-managed candidate and election information.
-- Authenticated vote submission with server-side duplicate-vote protection.
-- Results dashboard with automatically calculated totals.
-- Input validation and consistent API error responses.
-- Responsive React interface.
+## Features
+
+- Voter registration and login using an organisation-issued Voter ID and password.
+- Password hashing with bcrypt and JWT-based authentication.
+- Database-backed administrator authorization.
+- Admin-only candidate creation, editing, and deletion.
+- Server-side validation of voter, candidate, and login inputs.
+- One-vote-per-account enforcement with a MongoDB transaction.
+- Aggregate results page; voter IDs are not sent in candidate or results API responses.
+- Health-check endpoint and consistent API error responses.
 
 ## Technology stack
 
-- **Frontend:** React, Vite, React Router, Axios, Tailwind CSS.
-- **Backend:** Node.js, Express.
-- **Database:** MongoDB with Mongoose.
-- **Authentication:** JSON Web Tokens and bcrypt password hashing.
-- **Testing:** To be documented as automated tests are added.
+| Layer | Technologies |
+|---|---|
+| Frontend | React 18, Vite, React Router, Axios, Tailwind CSS |
+| Backend | Node.js, Express 5 |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcrypt |
+| Tests | Node.js built-in test runner |
 
 ## Architecture
 
 ```text
-React + Vite client
-        |
-      Axios
-        |
-Express REST API
-   |         |
- JWT/Auth   Validation and role checks
-        |
-     Mongoose
-        |
-     MongoDB
+React + Vite browser client
+          |
+        Axios
+          |
+     Express REST API
+      /     |      \
+   JWT   Validation  Role checks
+          |
+       Mongoose
+          |
+       MongoDB
 ```
 
-The API is the trust boundary: the client must never be trusted to decide whether a voter is eligible or has already voted.
+The API checks the authenticated user and validates the request before modifying data. The vote operation updates the voter's `isvoted` status and records the selected candidate's ballot in the same MongoDB transaction.
 
 ## Local setup
 
 ### Prerequisites
 
-- Node.js 20 or later
-- npm
-- MongoDB local instance or MongoDB Atlas database
+- Node.js 20 or later and npm.
+- A MongoDB deployment that supports transactions. MongoDB Atlas is the easiest option for this project. A standalone local MongoDB server does **not** support multi-document transactions unless configured as a replica set.
 
-### Backend
+### 1. Configure the backend
+
+From the repository root:
 
 ```bash
 cd backend
 npm install
 cp .env.example .env
-npm start
 ```
 
-Configure the following variables in `backend/.env`:
+Set the following values in `backend/.env`:
 
 | Variable | Description |
 |---|---|
-| `PORT` | API port (default: 3000) |
-| `MONGODB_URL` | MongoDB connection string |
-| `JWT_SECRET` | Long, random secret used to sign JWTs |
-| `CLIENT_ORIGIN` | Allowed frontend origin |
+| `PORT` | API port; defaults to `3000`. |
+| `MONGODB_URL` | MongoDB Atlas/replica-set connection string. |
+| `JWT_SECRET` | Long, random secret used to sign tokens. |
+| `CLIENT_ORIGIN` | Frontend origin allowed by the API, e.g. `http://localhost:5173`. |
 
-### Frontend
+Run the backend tests and start the API:
+
+```bash
+npm test
+npm start
+```
+
+The API health check is available at `http://localhost:3000/health`.
+
+### 2. Configure the frontend
+
+Open a second terminal from the repository root:
 
 ```bash
 cd frontend
@@ -81,41 +97,92 @@ cp .env.example .env
 npm run dev
 ```
 
-Set `VITE_API_URL` in `frontend/.env` to the backend API URL, for example `http://localhost:3000`.
+Set `VITE_API_URL=http://localhost:3000` in `frontend/.env`, then open the Vite URL printed in the terminal (normally `http://localhost:5173`).
+
+### 3. Create the first administrator
+
+1. Register an account in the frontend. Provide an email address because the administrator bootstrap script uses it.
+2. From the backend directory, run:
+
+```bash
+node scripts/promote-admin.js your-email@example.com
+```
+
+The script updates the matching registered account to the `admin` role. Do not expose this operation as a public API. Public registration always creates a normal voter account; the client cannot self-assign an admin role.
+
+### 4. Add candidates and test voting
+
+Sign in with the administrator account and add candidates from the admin panel. Register separate test voter accounts using organisation-issued sample IDs (for example, `STUDENT-2027-001`), then sign in as a voter and cast a ballot.
+
+**Use test data only.** Do not enter real Aadhaar numbers, government ID numbers, or real personal information. VoteSphere does not verify a person's identity or connect to any government identity service.
 
 ## API overview
 
-The API routes are being reviewed and hardened. The final endpoint list, request examples, response formats, and status codes will be documented after implementation and tests are complete.
+| Method | Endpoint | Access | Purpose |
+|---|---|---|---|
+| GET | `/health` | Public | API health check |
+| POST | `/user/signup` | Public | Register a voter |
+| POST | `/user/login` | Public | Sign in and receive a JWT |
+| GET | `/user/profile` | Authenticated | Read the current user's safe profile |
+| PUT | `/user/profile/password` | Authenticated | Change password |
+| DELETE | `/user/:id` | Admin | Delete a user account |
+| POST | `/candidate` | Admin | Add a candidate |
+| GET | `/candidate/candidates` | Authenticated | List candidates without ballot identifiers |
+| POST | `/candidate/vote/:candidateID` | Voter | Cast one vote |
+| GET | `/candidate/vote/count` | Public | Read aggregate candidate totals |
+| PUT | `/candidate/:candidateID` | Admin | Update candidate details |
+| DELETE | `/candidate/:candidateID` | Admin | Delete a candidate |
 
-## Security and correctness notes
+Protected endpoints require an HTTP header in this form:
 
-- Duplicate-vote prevention must be enforced by the database/backend, not just by hiding the vote button.
-- Privileged admin access must not be granted solely by trusting a client-submitted role.
-- Never return password hashes, identity numbers, or other unnecessary personal data in API responses.
-- Keep real secrets in environment variables; do not commit `.env` files.
-- Use MongoDB transactions where supported for multi-document vote operations, and enforce a unique voter/election constraint.
-- This project is not an independently audited, certified, or government-grade voting system.
+```http
+Authorization: Bearer <jwt-token>
+```
 
 ## Testing
 
-Automated tests and manual test cases will be added and listed here. Do not treat a successful frontend build as proof that authentication or voting correctness has been tested.
+Run backend unit tests:
+
+```bash
+cd backend
+npm test
+```
+
+The current automated tests cover registration, login, and candidate input validators, plus MongoDB ObjectId validation. They do **not** replace integration tests against a running MongoDB replica set or end-to-end browser testing.
+
+Before submitting the assessment, also manually verify:
+- An unauthenticated request cannot access protected routes.
+- A voter cannot access administrator endpoints.
+- An invalid candidate ID is rejected.
+- A voter can cast one vote successfully.
+- The same voter is rejected when attempting to vote again.
+- Candidate and results responses do not include voter identifiers.
+- Invalid form values produce useful error messages.
+
+Record the actual results of those checks; do not describe a test as passed until it has been run.
+
+## Screenshots and demo
+
+Add screenshots of the landing page, voter dashboard, admin candidate management, voting confirmation, and results page here after running the project locally. Add a short demo link here only after a working deployment is available.
 
 ## Code0 / AI assistance log
 
-For the assessment, record 3–5 genuine activities performed with the Code0 VS Code extension. For each activity include:
-1. The task or question given to Code0.
-2. The suggestion or code it produced.
-3. What you independently checked or changed.
-4. The result, including any tests or debugging evidence.
+The assessment asks for 3–5 real activities performed using the Code0 VS Code extension. Complete this table with your own actual Code0 interactions and verification evidence. Do not invent prompts, outputs, or test results.
 
-Only record activities actually performed. Do not claim AI-generated code was independently verified unless you ran the relevant checks.
+| Activity | What I asked Code0 | What I independently checked or changed | Outcome / evidence |
+|---|---|---|---|
+| 1 | To be completed after using Code0 | To be completed | To be completed |
+| 2 | To be completed after using Code0 | To be completed | To be completed |
+| 3 | To be completed after using Code0 | To be completed | To be completed |
 
-## Limitations
+## Important limitations
 
-- Intended for demonstrations and small organisational elections.
-- No formal identity verification, independent security audit, cryptographic end-to-end verifiability, or election certification is claimed.
-- Production use requires threat modelling, privacy/legal review, security testing, operational monitoring, and an independent audit.
+- This MVP represents one organisational election per application instance; it does not yet model multiple concurrent elections.
+- The voter ID is an organisation-issued demo identifier, not proof of identity.
+- Ballots are associated with voter records in the database to enforce the one-vote rule; the system does not provide cryptographic ballot anonymity or end-to-end verifiability.
+- There is no independent security audit, election certification, formal identity verification, or government integration.
+- Production use would require threat modelling, a privacy/legal review, integration and security testing, auditability, operational monitoring, and independent assessment.
 
 ## License
 
-To be selected by the project owner.
+No open-source license has been selected yet.
