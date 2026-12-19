@@ -140,8 +140,8 @@ export default function Landing() {
 
           {/* Tagline */}
           <motion.p variants={itemVariants} className="text-lg md:text-xl text-white/55 mb-10 max-w-2xl mx-auto leading-relaxed">
-            VoteSphere brings democracy to the digital age. Cast your vote securely,
-            cast one ballot and view automatically calculated results — from anywhere, anytime.
+            VoteSphere helps colleges, clubs, and organisations manage small elections.
+            Authenticated voters can cast one ballot per account and view calculated results.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -164,7 +164,7 @@ export default function Landing() {
               to="/results"
               className="flex items-center justify-center gap-2 text-lg px-8 py-4 rounded-xl text-white/60 hover:text-white border border-white/10 hover:border-white/30 hover:bg-white/5 transition-all duration-300"
             >
-              <FiBarChart2 /> View Live Results
+              <FiBarChart2 /> View Results
             </Link>
           </motion.div>
 
