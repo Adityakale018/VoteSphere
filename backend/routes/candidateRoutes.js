@@ -127,7 +127,14 @@ router.put('/:candidateID', jwtMiddleware, requireAdmin, async (req, res) => {
     return res.status(400).json({ error: 'Provide at least one candidate field to update.' });
   }
 
-  const errors = validateCandidate({ name: allowed.name ?? 'Valid Name', age: allowed.age ?? 18, party: allowed.party ?? 'Valid Party' });
+  // Validate every supplied value as-is. Using ?? here would replace explicit nulls
+  // with valid defaults, allowing invalid values to reach Mongoose and become HTTP 500s.
+  const validationInput = {
+    name: Object.hasOwn(allowed, 'name') ? allowed.name : 'Valid Name',
+    age: Object.hasOwn(allowed, 'age') ? allowed.age : 18,
+    party: Object.hasOwn(allowed, 'party') ? allowed.party : 'Valid Party',
+  };
+  const errors = validateCandidate(validationInput);
   if (errors.length) return res.status(400).json({ error: 'Validation failed.', details: errors });
 
   try {
@@ -139,7 +146,10 @@ router.put('/:candidateID', jwtMiddleware, requireAdmin, async (req, res) => {
     });
     if (!updated) return res.status(404).json({ error: 'Candidate was not found.' });
     return res.status(200).json({ candidate: updated });
-  } catch {
+  } catch (error) {
+    if (error instanceof mongoose.Error.ValidationError || error instanceof mongoose.Error.CastError) {
+      return res.status(400).json({ error: 'Validation failed.' });
+    }
     return res.status(500).json({ error: 'Unable to update candidate.' });
   }
 });
