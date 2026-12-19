@@ -79,7 +79,7 @@ export default function Login() {
                 type="text"
                 value={form.voterId}
                 onChange={handleChange}
-                placeholder="Enter your 12-digit Voter ID number"
+                placeholder="Enter your organisation-issued Voter ID"
                 className={`input-field ${errors.voterId ? 'border-red-500/60 focus:border-red-500' : ''}`}
                 autoComplete="username"
               />
