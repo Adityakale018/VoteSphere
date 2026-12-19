@@ -6,14 +6,15 @@ export const AuthContext = createContext(null)
 function parseToken(token) {
   try {
     const payload = token.split('.')[1]
-    return JSON.parse(atob(payload))
+    const base64 = payload.replace(/-/g, '+').replace(/_/g, '/')
+    return JSON.parse(atob(base64))
   } catch {
     return null
   }
 }
 
 export function AuthProvider({ children }) {
-  const [token, setToken] = useState(() => localStorage.getItem('votex_token'))
+  const [token, setToken] = useState(() => localStorage.getItem('votesphere_token'))
   const [user, setUser] = useState(null)        // JWT payload (id, username, exp)
   const [userProfile, setUserProfile] = useState(null)  // Full DB profile (role, isvoted, name…)
   const [loading, setLoading] = useState(true)
@@ -29,7 +30,7 @@ export function AuthProvider({ children }) {
           .catch(() => setUserProfile(null))
           .finally(() => setLoading(false))
       } else {
-        localStorage.removeItem('votex_token')
+        localStorage.removeItem('votesphere_token')
         setToken(null)
         setUser(null)
         setUserProfile(null)
@@ -43,14 +44,14 @@ export function AuthProvider({ children }) {
   }, [token])
 
   const login = useCallback((newToken) => {
-    localStorage.setItem('votex_token', newToken)
+    localStorage.setItem('votesphere_token', newToken)
     setToken(newToken)
     setUser(parseToken(newToken))
     setLoading(true)
   }, [])
 
   const logout = useCallback(() => {
-    localStorage.removeItem('votex_token')
+    localStorage.removeItem('votesphere_token')
     setToken(null)
     setUser(null)
     setUserProfile(null)
