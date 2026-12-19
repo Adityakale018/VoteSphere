@@ -19,22 +19,22 @@ const particles = Array.from({ length: 25 }, (_, i) => ({
 const features = [
   {
     icon: <FiShield className="w-6 h-6" />,
-    title: 'Military-Grade Security',
-    description: 'JWT authentication with end-to-end encryption ensures your vote is tamper-proof and private.',
+    title: 'Authentication & Access Control',
+    description: 'JWT-based authentication and server-side role checks protect application routes.',
     color: 'from-violet-500 to-purple-600',
     glow: 'shadow-violet-500/20',
   },
   {
     icon: <FiUsers className="w-6 h-6" />,
-    title: 'Verified Identity',
-    description: 'Aadhar-based identity verification prevents duplicate voting and guarantees authenticity.',
+    title: 'Voter Identity',
+    description: 'One-vote-per-account controls help prevent a registered account from voting more than once.',
     color: 'from-blue-500 to-cyan-600',
     glow: 'shadow-blue-500/20',
   },
   {
     icon: <FiBarChart2 className="w-6 h-6" />,
     title: 'Live Results',
-    description: 'Real-time vote tallies update instantly as citizens cast their democratic voice.',
+    description: 'Vote totals are calculated from recorded ballots and displayed on the results page.',
     color: 'from-emerald-500 to-teal-600',
     glow: 'shadow-emerald-500/20',
   },
@@ -44,7 +44,7 @@ const steps = [
   {
     step: '01',
     title: 'Create Account',
-    desc: 'Register with your Aadhar number to verify your identity.',
+    desc: 'Register with your Aadhaar number to verify your identity.',
     icon: <FiUsers size={20} />,
     color: 'from-violet-600 to-purple-600',
   },
@@ -65,8 +65,8 @@ const steps = [
 ]
 
 const stats = [
-  { label: 'Secure', value: '256-bit', desc: 'Encryption' },
-  { label: 'Verified', value: '1-Click', desc: 'Voting' },
+  { label: 'Secure', value: 'Role-based', desc: 'Access' },
+  { label: 'Verified', value: 'One vote', desc: 'Voting' },
   { label: 'Results', value: 'Live', desc: 'Real-Time' },
 ]
 
@@ -170,7 +170,7 @@ export default function Landing() {
 
           {/* Trust Badges */}
           <motion.div variants={itemVariants} className="flex flex-wrap justify-center gap-5 text-white/40 text-sm mb-20">
-            {['One Person, One Vote', 'End-to-End Encrypted', 'Real-Time Results', 'Aadhar Verified'].map((b) => (
+            {['One Person, One Vote', 'Role-Based Access', 'Real-Time Results', 'Server-Side Vote Checks'].map((b) => (
               <div key={b} className="flex items-center gap-1.5">
                 <FiCheck className="text-violet-400" size={13} /> {b}
               </div>
