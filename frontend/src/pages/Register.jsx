@@ -13,7 +13,7 @@ const initialForm = {
   email: '',
   mobile: '',
   address: '',
-  aadharNumber: '',
+  voterId: '',
   password: '',
   confirmPassword: '',
 }
@@ -33,8 +33,8 @@ export default function Register() {
     if (!form.mobile.trim() || !/^\d{10}$/.test(form.mobile))
       errs.mobile = 'Enter a valid 10-digit mobile number'
     if (!form.address.trim()) errs.address = 'Address is required'
-    if (!form.aadharNumber.trim() || !/^\d{12}$/.test(form.aadharNumber))
-      errs.aadharNumber = 'Enter a valid 12-digit Aadhaar number'
+    if (!form.voterId.trim() || !/^\d{12}$/.test(form.voterId))
+      errs.voterId = 'Enter a Voter ID of 4-30 letters, numbers, hyphens, or underscores number'
     if (!form.password || form.password.length < 8)
       errs.password = 'Password must be at least 8 characters'
     if (form.password !== form.confirmPassword)
@@ -139,12 +139,12 @@ export default function Register() {
                 {errors.mobile && <p className="text-red-400 text-xs mt-1.5">{errors.mobile}</p>}
               </div>
 
-              {/* Aadhaar */}
+              {/* Voter ID */}
               <div>
-                <label className="label">Aadhaar Number <span className="text-red-400">*</span></label>
-                <input id="aadharNumber" name="aadharNumber" type="text" value={form.aadharNumber} onChange={handleChange}
-                  placeholder="12-digit Aadhaar" className={`input-field ${errors.aadharNumber ? 'border-red-500/60' : ''}`} />
-                {errors.aadharNumber && <p className="text-red-400 text-xs mt-1.5">{errors.aadharNumber}</p>}
+                <label className="label">Voter ID Number <span className="text-red-400">*</span></label>
+                <input id="voterId" name="voterId" type="text" value={form.voterId} onChange={handleChange}
+                  placeholder="Organisation-issued Voter ID" className={`input-field ${errors.voterId ? 'border-red-500/60' : ''}`} />
+                {errors.voterId && <p className="text-red-400 text-xs mt-1.5">{errors.voterId}</p>}
               </div>
 
               {/* Address */}
