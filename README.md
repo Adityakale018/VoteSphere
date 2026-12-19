@@ -101,18 +101,18 @@ Set `VITE_API_URL=http://localhost:3000` in `frontend/.env`, then open the Vite 
 
 ### 3. Create the first administrator
 
-1. Register an account in the frontend. Provide an email address because the administrator bootstrap script uses it.
+1. Register an account in the frontend. Use the same organisation-issued Voter ID that you registered with.
 2. From the backend directory, run:
 
 ```bash
-node scripts/promote-admin.js your-email@example.com
+node scripts/promote-admin.js STUDENT-2027-001
 ```
 
 The script updates the matching registered account to the `admin` role. Do not expose this operation as a public API. Public registration always creates a normal voter account; the client cannot self-assign an admin role.
 
 ### 4. Add candidates and test voting
 
-Sign in with the administrator account and add candidates from the admin panel. Register separate test voter accounts using organisation-issued sample IDs (for example, `STUDENT-2027-001`), then sign in as a voter and cast a ballot.
+Sign in with that administrator account and add candidates from the admin panel. Register separate test voter accounts using organisation-issued sample IDs (for example, `STUDENT-2027-001`), then sign in as a voter and cast a ballot.
 
 **Use test data only.** Do not enter real Aadhaar numbers, government ID numbers, or real personal information. VoteSphere does not verify a person's identity or connect to any government identity service.
 
