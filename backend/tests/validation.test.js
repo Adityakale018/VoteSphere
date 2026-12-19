@@ -30,7 +30,7 @@ test('rejects underage registration and malformed identifiers', () => {
   });
   assert.ok(errors.some((error) => error.includes('Age')));
   assert.ok(errors.some((error) => error.includes('Mobile')));
-  assert.ok(errors.some((error) => error.includes('Aadhaar')));
+  assert.ok(errors.some((error) => error.includes('Voter ID')));
 });
 
 test('rejects passwords shorter than eight characters', () => {
