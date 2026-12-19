@@ -26,7 +26,7 @@ test('rejects underage registration and malformed identifiers', () => {
     ...validRegistration,
     age: 17,
     mobile: '123',
-    voterId: '1234',
+    voterId: 'abc',
   });
   assert.ok(errors.some((error) => error.includes('Age')));
   assert.ok(errors.some((error) => error.includes('Mobile')));
