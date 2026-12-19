@@ -12,7 +12,7 @@ const validRegistration = {
   age: 21,
   mobile: '9876543210',
   address: 'Pune, Maharashtra',
-  aadharNumber: '123456789012',
+  voterId: 'student-2027',
   password: 'strong-pass-123',
   email: 'voter@example.com',
 };
@@ -26,7 +26,7 @@ test('rejects underage registration and malformed identifiers', () => {
     ...validRegistration,
     age: 17,
     mobile: '123',
-    aadharNumber: '1234',
+    voterId: '1234',
   });
   assert.ok(errors.some((error) => error.includes('Age')));
   assert.ok(errors.some((error) => error.includes('Mobile')));
@@ -39,8 +39,8 @@ test('rejects passwords shorter than eight characters', () => {
 });
 
 test('validates login payload', () => {
-  assert.deepEqual(validateLogin({ aadharNumber: validRegistration.aadharNumber, password: 'x' }), []);
-  assert.equal(validateLogin({ aadharNumber: 'bad', password: '' }).length, 2);
+  assert.deepEqual(validateLogin({ voterId: validRegistration.voterId, password: 'x' }), []);
+  assert.equal(validateLogin({ voterId: 'bad', password: '' }).length, 2);
 });
 
 test('validates candidate data', () => {
