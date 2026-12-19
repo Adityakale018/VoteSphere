@@ -22,7 +22,7 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     const requestUrl = error.config?.url || ''
-    const isPublicAuthRequest = /\\/user\\/(login|signup)$/.test(requestUrl)
+    const isPublicAuthRequest = requestUrl.endsWith('/user/login') || requestUrl.endsWith('/user/signup')
 
     if (error.response?.status === 401 && !isPublicAuthRequest) {
       localStorage.removeItem('votesphere_token')
