@@ -44,7 +44,7 @@ const steps = [
   {
     step: '01',
     title: 'Create Account',
-    desc: 'Register with your Aadhaar number to verify your identity.',
+    desc: 'Register using the voter ID assigned by your organisation.',
     icon: <FiUsers size={20} />,
     color: 'from-violet-600 to-purple-600',
   },
@@ -140,8 +140,8 @@ export default function Landing() {
 
           {/* Tagline */}
           <motion.p variants={itemVariants} className="text-lg md:text-xl text-white/55 mb-10 max-w-2xl mx-auto leading-relaxed">
-            VoteX brings democracy to the digital age. Cast your vote securely,
-            verify your identity, and watch real-time results — from anywhere, anytime.
+            VoteSphere brings democracy to the digital age. Cast your vote securely,
+            cast one ballot and view automatically calculated results — from anywhere, anytime.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -200,7 +200,7 @@ export default function Landing() {
           transition={{ duration: 0.8 }}
         >
           <h2 className="text-3xl md:text-4xl font-bold text-center text-white mb-3">
-            Why Choose <span className="gradient-text">VoteX?</span>
+            Why Choose <span className="gradient-text">VoteSphere?</span>
           </h2>
           <p className="text-white/45 text-center mb-12 max-w-xl mx-auto">
             Built with modern technology to ensure every vote counts and every voice is heard.
