@@ -18,7 +18,7 @@ export default function Login() {
 
   const validate = () => {
     const errs = {}
-    if (!form.voterId.trim()) errs.voterId = 'Voter ID is required'
+    if (!/^[A-Za-z0-9_-]{4,30}$/.test(form.voterId.trim())) errs.voterId = 'Enter a valid organisation-issued Voter ID'
     if (!form.password) errs.password = 'Password is required'
     setErrors(errs)
     return Object.keys(errs).length === 0
@@ -154,7 +154,7 @@ export default function Login() {
         {/* Security note */}
         <div className="flex items-center justify-center gap-2 mt-5 text-white/25 text-xs">
           <FiShield size={12} />
-          Your data is protected with 256-bit encryption
+          Use an organisation-issued test ID; no identity verification is performed.
         </div>
       </motion.div>
     </div>
