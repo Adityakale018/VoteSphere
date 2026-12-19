@@ -25,14 +25,14 @@ router.post('/signup', async (req, res) => {
   if (errors.length) return res.status(400).json({ error: 'Validation failed.', details: errors });
 
   try {
-    const { name, age, email, mobile, address, aadharNumber, password } = req.body;
+    const { name, age, email, mobile, address, voterId, password } = req.body;
     const newUser = await User.create({
       name: name.trim(),
       age: Number(age),
       email: email?.trim().toLowerCase(),
       mobile,
       address: address.trim(),
-      aadharNumber,
+      voterId,
       password,
       // Public registration can never assign privileged roles.
       role: 'voter',
@@ -44,7 +44,7 @@ router.post('/signup', async (req, res) => {
     });
   } catch (error) {
     if (error.code === 11000) {
-      return res.status(409).json({ error: 'An account already exists with that Aadhaar number.' });
+      return res.status(409).json({ error: 'An account already exists with that Voter ID.' });
     }
     if (error instanceof mongoose.Error.ValidationError) {
       return res.status(400).json({ error: 'Submitted registration data is invalid.' });
@@ -58,8 +58,8 @@ router.post('/login', async (req, res) => {
   if (errors.length) return res.status(400).json({ error: 'Validation failed.', details: errors });
 
   try {
-    const { aadharNumber, password } = req.body;
-    const existingUser = await User.findOne({ aadharNumber }).select('+password +aadharNumber');
+    const { voterId, password } = req.body;
+    const existingUser = await User.findOne({ voterId }).select('+password +voterId');
     if (!existingUser || !(await existingUser.comparepassword(password))) {
       return res.status(401).json({ error: 'Invalid login credentials.' });
     }
@@ -73,7 +73,7 @@ router.post('/login', async (req, res) => {
 
 router.get('/profile', jwtMiddleware, async (req, res) => {
   try {
-    const currentUser = await User.findById(req.user.id).select('-password -aadharNumber');
+    const currentUser = await User.findById(req.user.id).select('-password -voterId');
     if (!currentUser) return res.status(404).json({ error: 'User account was not found.' });
     return res.status(200).json({ User: safeUser(currentUser) });
   } catch {
