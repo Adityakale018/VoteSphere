@@ -34,9 +34,9 @@ export default function Register() {
       errs.mobile = 'Enter a valid 10-digit mobile number'
     if (!form.address.trim()) errs.address = 'Address is required'
     if (!form.aadharNumber.trim() || !/^\d{12}$/.test(form.aadharNumber))
-      errs.aadharNumber = 'Enter a valid 12-digit Aadhar number'
-    if (!form.password || form.password.length < 6)
-      errs.password = 'Password must be at least 6 characters'
+      errs.aadharNumber = 'Enter a valid 12-digit Aadhaar number'
+    if (!form.password || form.password.length < 8)
+      errs.password = 'Password must be at least 8 characters'
     if (form.password !== form.confirmPassword)
       errs.confirmPassword = 'Passwords do not match'
     setErrors(errs)
@@ -101,7 +101,7 @@ export default function Register() {
             <MdHowToVote className="text-white text-3xl" />
           </div>
           <h1 className="text-3xl font-black text-white">Create Account</h1>
-          <p className="text-white/45 mt-2 text-sm">Join VoteX and make your voice heard</p>
+          <p className="text-white/45 mt-2 text-sm">Join VoteSphere and make your voice heard</p>
         </div>
 
         {/* Card */}
@@ -139,11 +139,11 @@ export default function Register() {
                 {errors.mobile && <p className="text-red-400 text-xs mt-1.5">{errors.mobile}</p>}
               </div>
 
-              {/* Aadhar */}
+              {/* Aadhaar */}
               <div>
-                <label className="label">Aadhar Number <span className="text-red-400">*</span></label>
+                <label className="label">Aadhaar Number <span className="text-red-400">*</span></label>
                 <input id="aadharNumber" name="aadharNumber" type="text" value={form.aadharNumber} onChange={handleChange}
-                  placeholder="12-digit Aadhar" className={`input-field ${errors.aadharNumber ? 'border-red-500/60' : ''}`} />
+                  placeholder="12-digit Aadhaar" className={`input-field ${errors.aadharNumber ? 'border-red-500/60' : ''}`} />
                 {errors.aadharNumber && <p className="text-red-400 text-xs mt-1.5">{errors.aadharNumber}</p>}
               </div>
 
@@ -160,7 +160,7 @@ export default function Register() {
                 <label className="label">Password <span className="text-red-400">*</span></label>
                 <div className="relative">
                   <input id="password" name="password" type={showPassword ? 'text' : 'password'}
-                    value={form.password} onChange={handleChange} placeholder="Min. 6 characters"
+                    value={form.password} onChange={handleChange} placeholder="Min. 8 characters"
                     className={`input-field pr-10 ${errors.password ? 'border-red-500/60' : ''}`} />
                   <button type="button" onClick={() => setShowPassword(!showPassword)}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/70">
