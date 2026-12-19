@@ -9,7 +9,7 @@ function validateRegistration(data = {}) {
   if (!Number.isInteger(age) || age < 18 || age > 120) {
     errors.push('Age must be a whole number between 18 and 120.');
   }
-  if (typeof data.mobile !== 'string' || !/^\\d{10}$/.test(data.mobile)) {
+  if (typeof data.mobile !== 'string' || !/^\d{10}$/.test(data.mobile)) {
     errors.push('Mobile number must contain exactly 10 digits.');
   }
   if (typeof data.address !== 'string' || !data.address.trim() || data.address.trim().length > 250) {
@@ -21,7 +21,7 @@ function validateRegistration(data = {}) {
   if (typeof data.password !== 'string' || data.password.length < 8) {
     errors.push('Password must contain at least 8 characters.');
   }
-  if (data.email && (typeof data.email !== 'string' || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(data.email))) {
+  if (data.email && (typeof data.email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))) {
     errors.push('Email address is invalid.');
   }
   return errors;
@@ -30,7 +30,7 @@ function validateRegistration(data = {}) {
 function validateLogin(data = {}) {
   const errors = [];
   if (typeof data.voterId !== 'string' || !/^[A-Za-z0-9_-]{4,30}$/.test(data.voterId)) {
-    errors.push('Aadhaar number must contain exactly 12 digits.');
+    errors.push('Voter ID must be 4-30 characters and use only letters, numbers, hyphens, or underscores.');
   }
   if (typeof data.password !== 'string' || !data.password) {
     errors.push('Password is required.');
