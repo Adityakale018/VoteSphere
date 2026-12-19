@@ -33,8 +33,8 @@ export default function Register() {
     if (!form.mobile.trim() || !/^\d{10}$/.test(form.mobile))
       errs.mobile = 'Enter a valid 10-digit mobile number'
     if (!form.address.trim()) errs.address = 'Address is required'
-    if (!form.voterId.trim() || !/^\d{12}$/.test(form.voterId))
-      errs.voterId = 'Enter a Voter ID of 4-30 letters, numbers, hyphens, or underscores number'
+    if (!form.voterId.trim() || !/^[A-Za-z0-9_-]{4,30}$/.test(form.voterId))
+      errs.voterId = 'Enter a Voter ID of 4-30 letters, numbers, hyphens, or underscores'
     if (!form.password || form.password.length < 8)
       errs.password = 'Password must be at least 8 characters'
     if (form.password !== form.confirmPassword)
