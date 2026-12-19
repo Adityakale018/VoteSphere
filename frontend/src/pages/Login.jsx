@@ -11,14 +11,14 @@ import { getErrorMessage } from '../utils/helpers'
 export default function Login() {
   const { login } = useAuth()
   const navigate = useNavigate()
-  const [form, setForm] = useState({ aadharNumber: '', password: '' })
+  const [form, setForm] = useState({ voterId: '', password: '' })
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [errors, setErrors] = useState({})
 
   const validate = () => {
     const errs = {}
-    if (!form.aadharNumber.trim()) errs.aadharNumber = 'Aadhar number is required'
+    if (!form.voterId.trim()) errs.voterId = 'Voter ID is required'
     if (!form.password) errs.password = 'Password is required'
     setErrors(errs)
     return Object.keys(errs).length === 0
@@ -35,7 +35,7 @@ export default function Login() {
     if (!validate()) return
     setLoading(true)
     try {
-      const { token } = await authService.login(form.aadharNumber, form.password)
+      const { token } = await authService.login(form.voterId, form.password)
       login(token)
       toast.success('Welcome back! 🗳️')
       navigate('/dashboard')
@@ -70,21 +70,21 @@ export default function Login() {
         {/* Card */}
         <div className="glass-card p-8">
           <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-            {/* Aadhar Number */}
+            {/* Voter ID Number */}
             <div>
-              <label className="label">Aadhar Number</label>
+              <label className="label">Voter ID Number</label>
               <input
-                id="aadharNumber"
-                name="aadharNumber"
+                id="voterId"
+                name="voterId"
                 type="text"
-                value={form.aadharNumber}
+                value={form.voterId}
                 onChange={handleChange}
-                placeholder="Enter your 12-digit Aadhar number"
-                className={`input-field ${errors.aadharNumber ? 'border-red-500/60 focus:border-red-500' : ''}`}
+                placeholder="Enter your 12-digit Voter ID number"
+                className={`input-field ${errors.voterId ? 'border-red-500/60 focus:border-red-500' : ''}`}
                 autoComplete="username"
               />
-              {errors.aadharNumber && (
-                <p className="text-red-400 text-xs mt-1.5">{errors.aadharNumber}</p>
+              {errors.voterId && (
+                <p className="text-red-400 text-xs mt-1.5">{errors.voterId}</p>
               )}
             </div>
 
