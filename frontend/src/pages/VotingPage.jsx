@@ -34,7 +34,7 @@ export default function VotingPage() {
         ])
         const profile = profileData?.User || profileData
         if (profile?.isvoted) {
-          toast.info('You have already cast your vote!')
+          toast.info('You have already cast your vote!', { toastId: 'already-voted' })
           navigate('/results')
           return
         }
