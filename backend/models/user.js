@@ -8,7 +8,7 @@ const userSchema = new mongoose.Schema({
   mobile: { type: String, required: true, match: /^\\d{10}$/ },
   address: { type: String, required: true, trim: true, maxlength: 250 },
   // Used as the login identifier in this demonstration app. Never return it from APIs.
-  aadharNumber: { type: String, required: true, unique: true, select: false, match: /^\\d{12}$/ },
+  voterId: { type: String, required: true, unique: true, select: false, match: /^[A-Za-z0-9_-]{4,30}$/ },
   password: { type: String, required: true, minlength: 8, select: false },
   role: { type: String, enum: ['admin', 'voter'], default: 'voter' },
   isvoted: { type: Boolean, default: false },
