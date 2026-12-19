@@ -171,16 +171,29 @@ Record the actual results of those checks; do not describe a test as passed unti
 
 Add screenshots of the landing page, voter dashboard, admin candidate management, voting confirmation, and results page here after running the project locally. Add a short demo link here only after a working deployment is available.
 
-## Code0 / AI assistance log
+## AI assistance and Code0 usage log
 
-The assessment asks for 3–5 real activities performed using the Code0 VS Code extension. Complete this table with your own actual Code0 interactions and verification evidence. Do not invent prompts, outputs, or test results.
+### Actual AI assistance used during development
 
-| Activity | What I asked Code0 | What I independently checked or changed | Outcome / evidence |
+ChatGPT was used as an AI assistant during development and troubleshooting. The activities below describe work that was actually completed; they are not represented as Code0 extension interactions.
+
+| Activity | AI assistance used | Changes or decisions made | Independent verification / evidence |
 |---|---|---|---|
-| 1 | To be completed after using Code0 | To be completed | To be completed |
-| 2 | To be completed after using Code0 | To be completed | To be completed |
-| 3 | To be completed after using Code0 | To be completed | To be completed |
+| 1. Authentication and authorization | Reviewed the JWT authentication flow, role checks, and API access controls. | Public registration assigns the voter role; administrator access is checked by the backend; user profile responses omit credentials and Voter IDs. | `backend/tests/api.integration.test.js` covers self-assigned admin prevention, safe profile responses, and admin-only candidate creation. The project owner also reported a direct voter API request returned HTTP 403. |
+| 2. One-vote enforcement | Reviewed the voting flow and ways to prevent repeat submissions. | The vote operation uses a MongoDB transaction to update the voter's voting status and record the candidate's ballot together. | `backend/tests/api.integration.test.js` checks that the first vote succeeds, a second vote receives HTTP 409, and aggregate results count the ballot once. |
+| 3. Validation and automated testing | Helped identify validation cases and expand API-level test coverage. | Added registration, login, candidate, and MongoDB ObjectId validation tests, plus integration tests for authentication, roles, and voting. | The project owner ran `npm test`: 11 tests passed and 0 failed. |
+| 4. Dependency and CI troubleshooting | Helped diagnose the package manifest/lockfile mismatch and the npm audit endpoint issue. | Regenerated the backend lockfile and moved the local npm CLI to version 11.21.3. | The project owner reported `npm audit` found 0 vulnerabilities and all 11 tests passed. The latest GitHub Actions run, “Fix backend dependency lockfile”, shows a green check on `main`. |
+| 5. Documentation and project scope | Reviewed the project explanation, setup steps, API overview, test instructions, and security limitations. | Documented the small-organisational-election use case, setup and admin bootstrap steps, test coverage, and limitations such as no government identity verification or cryptographic ballot anonymity. | The README contains the setup, API, testing, and limitations sections; the project owner should review these instructions against the final app before submission. |
 
+### Code0 VS Code extension evidence required by the assessment
+
+The activities above document ChatGPT assistance, not Code0 usage. Code0 extension interactions have not yet been evidenced in this README. Because the assessment specifically requests 3–5 real Code0 activities, use the Code0 extension in VS Code before submission and replace or supplement the table below with your actual prompts, outputs, changes, and verification. Do not claim a Code0 activity unless you personally performed it.
+
+| # | Exact prompt sent to Code0 | What Code0 suggested | What I accepted, rejected, or changed | How I independently verified it |
+|---|---|---|---|---|
+| 1 | Add your real prompt after using Code0. | Record the actual response. | Record your actual decision. | Record the test or code review you performed. |
+| 2 | Add your real prompt after using Code0. | Record the actual response. | Record your actual decision. | Record the test or code review you performed. |
+| 3 | Add your real prompt after using Code0. | Record the actual response. | Record your actual decision. | Record the test or code review you performed. |
 ## Important limitations
 
 - This MVP represents one organisational election per application instance; it does not yet model multiple concurrent elections.
