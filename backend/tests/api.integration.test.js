@@ -174,6 +174,28 @@ test('registration prevents self-assigned admin roles and profile responses hide
   assert.equal(invalidLogin.status, 401);
 });
 
+test('registration rejects non-string falsy email values with HTTP 400', async () => {
+  const invalidEmails = [
+    ['VOTER-EMAIL-ZERO', 0],
+    ['VOTER-EMAIL-FALSE', false],
+  ];
+
+  for (const [voterId, email] of invalidEmails) {
+    const response = await apiRequest('/user/signup', {
+      method: 'POST',
+      body: {
+        ...registrationPayload(voterId),
+        email,
+      },
+    });
+
+    assert.equal(response.status, 400, JSON.stringify(response.body));
+    assert.equal(response.body.error, 'Validation failed.');
+    assert.ok(response.body.details.some((detail) => detail.includes('Email address')));
+    assert.equal(await User.exists({ voterId }), null);
+  }
+});
+
 test('only an administrator can create candidates', async () => {
   const admin = await createAccount('ADMIN-TEST-001', 'admin');
   const voter = await createAccount('VOTER-TEST-002');
@@ -188,6 +210,31 @@ test('only an administrator can create candidates', async () => {
   const adminRequest = await createCandidate(admin.token);
   assert.equal(adminRequest.status, 201);
   assert.equal(adminRequest.body.candidate.name, 'Candidate One');
+});
+
+test('candidate updates reject explicit null values with HTTP 400 and preserve the record', async () => {
+  const admin = await createAccount('ADMIN-NULL-UPDATE', 'admin');
+  const creation = await createCandidate(admin.token);
+  assert.equal(creation.status, 201);
+  const candidateId = creation.body.candidate._id;
+
+  for (const field of ['name', 'age', 'party']) {
+    const response = await apiRequest(`/candidate/${candidateId}`, {
+      method: 'PUT',
+      token: admin.token,
+      body: { [field]: null },
+    });
+
+    assert.equal(response.status, 400, `${field}: ${JSON.stringify(response.body)}`);
+    assert.equal(response.body.error, 'Validation failed.');
+  }
+
+  const storedCandidate = await Candidate.findById(candidateId).lean();
+  assert.ok(storedCandidate);
+  assert.equal(storedCandidate.name, 'Candidate One');
+  assert.equal(storedCandidate.age, 35);
+  assert.equal(storedCandidate.party, 'Sample Party');
+  assert.equal(storedCandidate.voteCount, 0);
 });
 
 test('a voter can vote once and a second vote is rejected', async () => {
