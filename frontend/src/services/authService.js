@@ -1,8 +1,8 @@
 import api from './api'
 
 export const authService = {
-  async login(aadharNumber, password) {
-    const response = await api.post('/user/login', { aadharNumber, password })
+  async login(voterId, password) {
+    const response = await api.post('/user/login', { voterId, password })
     return response.data
   },
 
