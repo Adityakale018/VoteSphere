@@ -141,14 +141,20 @@ Authorization: Bearer <jwt-token>
 
 ## Testing
 
-Run backend unit tests:
+Run the backend test suite:
 
 ```bash
 cd backend
+npm install
 npm test
 ```
 
-The current automated tests cover registration, login, and candidate input validators, plus MongoDB ObjectId validation. They do **not** replace integration tests against a running MongoDB replica set or end-to-end browser testing.
+The automated suite contains:
+
+- Unit tests for registration, login, candidate input, and MongoDB ObjectId validation.
+- API integration tests for registration, login, safe profile responses, admin-only candidate management, protected routes, successful voting, duplicate-vote rejection, and administrator vote restrictions.
+
+The API integration tests use `mongodb-memory-server-core` to start a temporary MongoDB replica set. This supports the transaction used by the voting endpoint and keeps test records separate from your MongoDB Atlas database. The first test run may download a MongoDB server binary, so an internet connection is required.
 
 Before submitting the assessment, also manually verify:
 - An unauthenticated request cannot access protected routes.
