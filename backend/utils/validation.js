@@ -15,8 +15,8 @@ function validateRegistration(data = {}) {
   if (typeof data.address !== 'string' || !data.address.trim() || data.address.trim().length > 250) {
     errors.push('Address is required and must be at most 250 characters.');
   }
-  if (typeof data.aadharNumber !== 'string' || !/^\\d{12}$/.test(data.aadharNumber)) {
-    errors.push('Aadhaar number must contain exactly 12 digits.');
+  if (typeof data.voterId !== 'string' || !/^[A-Za-z0-9_-]{4,30}$/.test(data.voterId)) {
+    errors.push('Voter ID must be 4-30 characters and use only letters, numbers, hyphens, or underscores.');
   }
   if (typeof data.password !== 'string' || data.password.length < 8) {
     errors.push('Password must contain at least 8 characters.');
@@ -29,7 +29,7 @@ function validateRegistration(data = {}) {
 
 function validateLogin(data = {}) {
   const errors = [];
-  if (typeof data.aadharNumber !== 'string' || !/^\\d{12}$/.test(data.aadharNumber)) {
+  if (typeof data.voterId !== 'string' || !/^[A-Za-z0-9_-]{4,30}$/.test(data.voterId)) {
     errors.push('Aadhaar number must contain exactly 12 digits.');
   }
   if (typeof data.password !== 'string' || !data.password) {
