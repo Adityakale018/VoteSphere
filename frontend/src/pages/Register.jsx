@@ -207,7 +207,7 @@ export default function Register() {
 
         <div className="flex items-center justify-center gap-2 mt-5 text-white/25 text-xs">
           <FiShield size={12} />
-          Your data is protected with 256-bit encryption
+          Use an organisation-issued test ID; no identity verification is performed.
         </div>
       </motion.div>
     </div>
