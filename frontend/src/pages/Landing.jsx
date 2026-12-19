@@ -33,7 +33,7 @@ const features = [
   },
   {
     icon: <FiBarChart2 className="w-6 h-6" />,
-    title: 'Live Results',
+    title: 'Results Summary',
     description: 'Vote totals are calculated from recorded ballots and displayed on the results page.',
     color: 'from-emerald-500 to-teal-600',
     glow: 'shadow-emerald-500/20',
@@ -58,7 +58,7 @@ const steps = [
   {
     step: '03',
     title: 'Watch Results',
-    desc: 'Follow live election results as they update in real time.',
+    desc: 'View the latest calculated vote totals on the results page.',
     icon: <FiBarChart2 size={20} />,
     color: 'from-emerald-600 to-teal-600',
   },
@@ -66,7 +66,7 @@ const steps = [
 
 const stats = [
   { label: 'Secure', value: 'Role-based', desc: 'Access' },
-  { label: 'Verified', value: 'One vote', desc: 'Voting' },
+  { label: 'Voting', value: 'One vote', desc: 'Voting' },
   { label: 'Results', value: 'Live', desc: 'Real-Time' },
 ]
 
