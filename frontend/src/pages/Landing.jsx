@@ -26,7 +26,7 @@ const features = [
   },
   {
     icon: <FiUsers className="w-6 h-6" />,
-    title: 'Voter Identity',
+    title: 'One Vote Per Account',
     description: 'One-vote-per-account controls help prevent a registered account from voting more than once.',
     color: 'from-blue-500 to-cyan-600',
     glow: 'shadow-blue-500/20',
