@@ -1,6 +1,11 @@
 const mongoose = require('mongoose');
 
+function normalizeObject(data) {
+  return data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+}
+
 function validateRegistration(data = {}) {
+  data = normalizeObject(data);
   const errors = [];
   if (typeof data.name !== 'string' || !data.name.trim() || data.name.trim().length > 80) {
     errors.push('Name is required and must be at most 80 characters.');
@@ -21,13 +26,15 @@ function validateRegistration(data = {}) {
   if (typeof data.password !== 'string' || data.password.length < 8) {
     errors.push('Password must contain at least 8 characters.');
   }
-  if (data.email && (typeof data.email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))) {
+  const emailIsOmitted = data.email === undefined || data.email === null || data.email === '';
+  if (!emailIsOmitted && (typeof data.email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))) {
     errors.push('Email address is invalid.');
   }
   return errors;
 }
 
 function validateLogin(data = {}) {
+  data = normalizeObject(data);
   const errors = [];
   if (typeof data.voterId !== 'string' || !/^[A-Za-z0-9_-]{4,30}$/.test(data.voterId)) {
     errors.push('Voter ID must be 4-30 characters and use only letters, numbers, hyphens, or underscores.');
@@ -39,6 +46,7 @@ function validateLogin(data = {}) {
 }
 
 function validateCandidate(data = {}) {
+  data = normalizeObject(data);
   const errors = [];
   if (typeof data.name !== 'string' || !data.name.trim() || data.name.trim().length > 80) {
     errors.push('Candidate name is required and must be at most 80 characters.');
