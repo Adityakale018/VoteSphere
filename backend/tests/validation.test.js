@@ -38,6 +38,24 @@ test('rejects passwords shorter than eight characters', () => {
   assert.ok(errors.some((error) => error.includes('Password')));
 });
 
+test('rejects non-string optional email values', () => {
+  for (const email of [0, false]) {
+    const errors = validateRegistration({ ...validRegistration, email });
+    assert.ok(errors.some((error) => error.includes('Email address')));
+  }
+});
+
+test('allows an omitted or empty optional email', () => {
+  assert.deepEqual(validateRegistration({ ...validRegistration, email: undefined }), []);
+  assert.deepEqual(validateRegistration({ ...validRegistration, email: '' }), []);
+});
+
+test('rejects non-object validation payloads without throwing', () => {
+  assert.ok(validateRegistration(null).length > 0);
+  assert.ok(validateLogin(null).length > 0);
+  assert.ok(validateCandidate(null).length > 0);
+});
+
 test('validates login payload', () => {
   assert.deepEqual(validateLogin({ voterId: validRegistration.voterId, password: 'x' }), []);
   assert.equal(validateLogin({ voterId: 'bad', password: '' }).length, 2);
