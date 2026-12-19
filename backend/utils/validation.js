@@ -1,0 +1,60 @@
+const mongoose = require('mongoose');
+
+function validateRegistration(data = {}) {
+  const errors = [];
+  if (typeof data.name !== 'string' || !data.name.trim() || data.name.trim().length > 80) {
+    errors.push('Name is required and must be at most 80 characters.');
+  }
+  const age = Number(data.age);
+  if (!Number.isInteger(age) || age < 18 || age > 120) {
+    errors.push('Age must be a whole number between 18 and 120.');
+  }
+  if (typeof data.mobile !== 'string' || !/^\\d{10}$/.test(data.mobile)) {
+    errors.push('Mobile number must contain exactly 10 digits.');
+  }
+  if (typeof data.address !== 'string' || !data.address.trim() || data.address.trim().length > 250) {
+    errors.push('Address is required and must be at most 250 characters.');
+  }
+  if (typeof data.aadharNumber !== 'string' || !/^\\d{12}$/.test(data.aadharNumber)) {
+    errors.push('Aadhaar number must contain exactly 12 digits.');
+  }
+  if (typeof data.password !== 'string' || data.password.length < 8) {
+    errors.push('Password must contain at least 8 characters.');
+  }
+  if (data.email && (typeof data.email !== 'string' || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(data.email))) {
+    errors.push('Email address is invalid.');
+  }
+  return errors;
+}
+
+function validateLogin(data = {}) {
+  const errors = [];
+  if (typeof data.aadharNumber !== 'string' || !/^\\d{12}$/.test(data.aadharNumber)) {
+    errors.push('Aadhaar number must contain exactly 12 digits.');
+  }
+  if (typeof data.password !== 'string' || !data.password) {
+    errors.push('Password is required.');
+  }
+  return errors;
+}
+
+function validateCandidate(data = {}) {
+  const errors = [];
+  if (typeof data.name !== 'string' || !data.name.trim() || data.name.trim().length > 80) {
+    errors.push('Candidate name is required and must be at most 80 characters.');
+  }
+  if (typeof data.party !== 'string' || !data.party.trim() || data.party.trim().length > 100) {
+    errors.push('Party or group name is required and must be at most 100 characters.');
+  }
+  const age = Number(data.age);
+  if (!Number.isInteger(age) || age < 18 || age > 120) {
+    errors.push('Candidate age must be a whole number between 18 and 120.');
+  }
+  return errors;
+}
+
+function isValidObjectId(id) {
+  return mongoose.isValidObjectId(id);
+}
+
+module.exports = { validateRegistration, validateLogin, validateCandidate, isValidObjectId };
