@@ -58,7 +58,7 @@ export default function Navbar() {
             <MdHowToVote className="text-white text-lg" />
           </div>
           <span className="text-xl font-black tracking-tight">
-            Vote<span className="gradient-text">X</span>
+            <span className="gradient-text">VoteSphere</span>
           </span>
         </Link>
 
