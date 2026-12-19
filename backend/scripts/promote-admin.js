@@ -4,23 +4,23 @@ const connectDB = require('../db');
 const User = require('../models/user');
 
 async function promoteAdmin() {
-  const email = process.argv[2]?.trim().toLowerCase();
-  if (!email) {
-    throw new Error('Usage: node scripts/promote-admin.js user@example.com');
+  const voterId = process.argv[2]?.trim();
+  if (!voterId) {
+    throw new Error('Usage: node scripts/promote-admin.js STUDENT-2027-001');
   }
 
   await connectDB();
   const user = await User.findOneAndUpdate(
-    { email },
+    { voterId },
     { $set: { role: 'admin' } },
     { new: true, runValidators: true }
-  ).select('name email role');
+  ).select('name voterId role');
 
   if (!user) {
-    throw new Error('No registered account was found with that email address.');
+    throw new Error('No registered account was found with that Voter ID.');
   }
 
-  console.log(`Administrator role granted to ${user.email}.`);
+  console.log(`Administrator role granted to voter account ${user.name}.`);
 }
 
 promoteAdmin()
