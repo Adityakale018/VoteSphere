@@ -171,7 +171,29 @@ Record the actual results of those checks; do not describe a test as passed unti
 
 ## Screenshots and demo
 
-Add screenshots of the landing page, voter dashboard, admin candidate management, voting confirmation, and results page here after running the project locally. Add a short demo link here only after a working deployment is available.
+The following screenshots show the main VoteSphere application flows.
+
+### 1. Landing page
+
+![VoteSphere landing page](docs/screenshots/01-landing.png)
+
+### 2. Voter dashboard
+
+![VoteSphere voter dashboard](docs/screenshots/02-voter-dashboard.png)
+
+### 3. Admin candidate management
+
+![VoteSphere admin candidate management](docs/screenshots/03-admin-candidates.png)
+
+### 4. Vote confirmation
+
+![VoteSphere vote confirmation](docs/screenshots/04-vote-confirmation.png)
+
+### 5. Election results
+
+![VoteSphere election results](docs/screenshots/05-results.png)
+
+**Demo:** A live deployment link will be added here after a working deployment is available.
 
 ## AI assistance and Code0 usage log
 
