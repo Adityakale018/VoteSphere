@@ -158,16 +158,16 @@ The automated suite contains:
 
 The API integration tests use `mongodb-memory-server-core` to start a temporary MongoDB replica set. This supports the transaction used by the voting endpoint and keeps test records separate from your MongoDB Atlas database. The first test run may download a MongoDB server binary, so an internet connection is required.
 
-Before submitting the assessment, also manually verify:
-- An unauthenticated request cannot access protected routes.
-- A voter cannot access administrator endpoints.
-- An invalid candidate ID is rejected.
-- A voter can cast one vote successfully.
-- The same voter is rejected when attempting to vote again.
-- Candidate and results responses do not include voter identifiers.
-- Invalid form values produce useful error messages.
+### Manual verification reported by the project owner
 
-Record the actual results of those checks; do not describe a test as passed until it has been run.
+The project owner previously reported testing the running application and confirming:
+- An administrator could sign in and add three candidates.
+- Two separate voter accounts could each cast a vote, and the results total increased accordingly.
+- A voter attempting to vote a second time was blocked.
+- A normal voter visiting `/admin` was redirected to the dashboard.
+- A direct voter-token request to create a candidate returned HTTP 403 with `Administrator access is required.`
+
+These are manual results reported by the project owner, separate from the automated test suite. Repeat them against the final local environment before submission if any application or environment changes have been made.
 
 ## Screenshots and demo
 
@@ -205,8 +205,8 @@ ChatGPT was used as an AI assistant during development and troubleshooting. The 
 |---|---|---|---|
 | 1. Authentication and authorization | Reviewed the JWT authentication flow, role checks, and API access controls. | Public registration assigns the voter role; administrator access is checked by the backend; user profile responses omit credentials and Voter IDs. | `backend/tests/api.integration.test.js` covers self-assigned admin prevention, safe profile responses, and admin-only candidate creation. The project owner also reported a direct voter API request returned HTTP 403. |
 | 2. One-vote enforcement | Reviewed the voting flow and ways to prevent repeat submissions. | The vote operation uses a MongoDB transaction to update the voter's voting status and record the candidate's ballot together. | `backend/tests/api.integration.test.js` checks that the first vote succeeds, a second vote receives HTTP 409, and aggregate results count the ballot once. |
-| 3. Validation and automated testing | Helped identify validation cases and expand API-level test coverage. | Added registration, login, candidate, and MongoDB ObjectId validation tests, plus integration tests for authentication, roles, and voting. | The project owner ran `npm test`: 11 tests passed and 0 failed. |
-| 4. Dependency and CI troubleshooting | Helped diagnose the package manifest/lockfile mismatch and the npm audit endpoint issue. | Regenerated the backend lockfile and moved the local npm CLI to version 11.21.3. | The project owner reported `npm audit` found 0 vulnerabilities and all 11 tests passed. The latest GitHub Actions run, “Fix backend dependency lockfile”, shows a green check on `main`. |
+| 3. Validation and automated testing | Helped identify validation cases and expand API-level test coverage. | Added registration, login, candidate, and MongoDB ObjectId validation tests, plus integration tests for authentication, roles, voting, and later email/null regression cases. | The project owner ran `npm test`: 16 tests passed and 0 failed. GitHub Actions also passed all 16 backend tests. |
+| 4. Dependency and CI troubleshooting | Helped diagnose the package manifest/lockfile mismatch and the npm audit endpoint issue. | Regenerated the backend lockfile and moved the local npm CLI to version 11.21.3. | The project owner reported `npm audit` found 0 vulnerabilities and all 16 backend tests passed locally. GitHub Actions run #29 also passed the backend tests and frontend production build. |
 | 5. Documentation and project scope | Reviewed the project explanation, setup steps, API overview, test instructions, and security limitations. | Documented the small-organisational-election use case, setup and admin bootstrap steps, test coverage, and limitations such as no government identity verification or cryptographic ballot anonymity. | The README contains the setup, API, testing, and limitations sections; the project owner should review these instructions against the final app before submission. |
 
 ### Code0 VS Code extension evidence required by the assessment
